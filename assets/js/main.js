@@ -6,7 +6,9 @@ const CONFIG = {
     message: 'السلام عليكم، أود التعرف على برنامج رفيق. اسم المستخدم: '
 };
 // ==========================
+// ==========================
 const KEY = 'rafiq.v1';
+const DOC_VERSION = 2; // ارفع الرقم عند تعديل الوثيقة ليُطلب من المستخدمين الموافقة من جديد
 let mem = { users: {}, current: null }, persists = true;
 try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch (e) { persists = false; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { persists = false; } }
@@ -29,7 +31,7 @@ function show(name, step) {
 function route() {
     const u = me();
     if (!u) return auth();
-    if (!u.accepted) return charter();
+    if (!u.accepted || u.docVersion !== DOC_VERSION) return charter();
     if (!u.contacted) return contact();
     show('end', -1);
     $('back').onclick = contact;
@@ -72,6 +74,8 @@ function charter() {
         const r = $('text').getBoundingClientRect();
         max = Math.max(max, Math.min(1, Math.max(0, (innerHeight - r.top) / r.height)));
         const p = max >= .995 ? 100 : Math.floor(max * 100);
+        const cur = [...document.querySelectorAll('#text section')].filter(s => s.getBoundingClientRect().top < innerHeight * .4).pop();
+        $('chapter').textContent = cur ? cur.dataset.title : 'تقدم القراءة';
         $('bar').style.width = p + '%'; $('pct').textContent = p + '%';
         if (p === 100) { $('ok').disabled = false; $('gate').hidden = true; }
     };
@@ -79,7 +83,7 @@ function charter() {
     cleanup = () => { removeEventListener('scroll', update); removeEventListener('resize', update); };
     update();
     $('ok').onchange = () => $('next').disabled = !$('ok').checked;
-    $('next').onclick = () => { if (!$('ok').checked) return; me().accepted = new Date().toISOString(); save(); route(); };
+    $('next').onclick = () => { if (!$('ok').checked) return; me().accepted = new Date().toISOString(); me().docVersion = DOC_VERSION; save(); route(); };
 }
 function contact() {
     show('contact', 2);

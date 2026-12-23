@@ -1,4 +1,3 @@
-/* layout: content column on the right (RTL), a single fold of light with two walkers on the left */
 :root {
     color-scheme: dark;
     --bg: #0B1512;
@@ -25,12 +24,7 @@ body {
     font-size: 16px;
     line-height: 1.9;
     min-height: 100vh;
-    direction: rtl;
-    margin: 0
-}
-
-[hidden] {
-    display: none !important
+    direction: rtl
 }
 
 #art {
@@ -360,6 +354,16 @@ body::before {
 
 .doc li::marker {
     color: var(--gold)
+}
+
+.doc h3 {
+    font-size: 18px;
+    color: var(--text);
+    margin: 24px 0 8px
+}
+
+#chapter {
+    min-width: 9.5em
 }
 
 .doc strong {

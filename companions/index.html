@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>رفقاء | رفيق</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0B1512;
+            --bg2: #14231E;
+            --card: #192B25;
+            --gold: #C6A66B;
+            --muted: #78908A;
+            --text: #F3F1EA;
+            --text2: #A7B2A9;
+            --line: rgba(198, 166, 107, .18);
+            --display: 'El Messiri', 'Noto Naskh Arabic', serif;
+            --body: 'IBM Plex Sans Arabic', system-ui, sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(900px 500px at 50% 0, rgba(143, 179, 162, .2), transparent 70%), var(--bg);
+            color: var(--text);
+            font-family: var(--body);
+            line-height: 1.8
+        }
+
+        .ticker {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            background: rgba(20, 35, 30, .55);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+            padding-top: env(safe-area-inset-top, 0px);
+            font-size: 14px
+        }
+
+        .ticker strong {
+            flex: none;
+            color: var(--gold);
+            padding: 10px 16px;
+            border-inline-end: 1px solid var(--line)
+        }
+
+        .view {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            direction: ltr
+        }
+
+        .track {
+            display: flex;
+            width: max-content;
+            animation: move 40s linear infinite
+        }
+
+        .track ul {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .track li {
+            direction: rtl;
+            white-space: nowrap;
+            padding: 10px 28px;
+            color: var(--text2)
+        }
+
+        .track li::before {
+            content: "●";
+            color: var(--gold);
+            font-size: 8px;
+            margin-inline-end: 10px
+        }
+
+        .view:hover .track,
+        .ticker.paused .track {
+            animation-play-state: paused
+        }
+
+        @keyframes move {
+            from {
+                transform: translateX(-50%)
+            }
+
+            to {
+                transform: translateX(0)
+            }
+        }
+
+        .pause {
+            flex: none;
+            background: none;
+            border: 0;
+            color: var(--text2);
+            cursor: pointer;
+            padding: 8px 14px;
+            font: inherit
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-block: 20px 56px;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px))
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .brand {
+            font-family: var(--display);
+            font-size: 28px;
+            color: var(--text);
+            text-decoration: none
+        }
+
+        a.back {
+            color: var(--gold);
+            font-size: 14px
+        }
+
+        h1 {
+            font-family: var(--display);
+            color: var(--gold);
+            text-align: center;
+            font-size: clamp(52px, 9vw, 96px);
+            line-height: 1.4;
+            margin: 24px 0 0
+        }
+
+        .lead {
+            text-align: center;
+            color: var(--text2);
+            margin: 0 0 28px
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px
+        }
+
+        .filters button {
+            font: inherit;
+            font-size: 14px;
+            color: var(--text2);
+            background: var(--bg2);
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 5px 20px;
+            cursor: pointer
+        }
+
+        .filters button[aria-pressed=true] {
+            background: var(--gold);
+            color: var(--bg);
+            border-color: var(--gold)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+            gap: 16px
+        }
+
+        .card {
+            font: inherit;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 22px 12px 12px;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .4)
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(160deg, #35584b, var(--bg2));
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: var(--display);
+            font-size: 30px;
+            overflow: hidden
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-top: 6px
+        }
+
+        .badge {
+            font-size: 12px;
+            color: var(--gold);
+            background: rgba(198, 166, 107, .12);
+            border-radius: 99px;
+            padding: 0 14px
+        }
+
+        dl {
+            width: 100%;
+            margin: 8px 0 0;
+            background: var(--bg2);
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-size: 13px
+        }
+
+        dl div {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px
+        }
+
+        dt {
+            color: var(--muted)
+        }
+
+        dd {
+            margin: 0
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--text2);
+            padding: 40px 0
+        }
+
+        dialog {
+            width: min(380px, calc(100% - 32px));
+            background: var(--bg2);
+            color: var(--text);
+            border: 1px solid var(--gold);
+            border-radius: 24px;
+            padding: 28px;
+            text-align: center
+        }
+
+        dialog::backdrop {
+            background: rgba(3, 8, 6, .75);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px)
+        }
+
+        dialog[open] {
+            animation: pop .3s ease
+        }
+
+        @keyframes pop {
+            from {
+                transform: translateY(16px);
+                opacity: .2
+            }
+        }
+
+        dialog .avatar {
+            margin: 0 auto
+        }
+
+        dialog h2 {
+            font-family: var(--display);
+            color: var(--gold);
+            margin: 10px 0
+        }
+
+        .phone {
+            font-size: 20px;
+            letter-spacing: .05em;
+            user-select: all
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 18px
+        }
+
+        .actions>* {
+            font: inherit;
+            font-size: 14px;
+            border-radius: 99px;
+            padding: 8px 22px;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid var(--line);
+            background: none;
+            color: var(--text)
+        }
+
+        .actions a {
+            background: var(--text);
+            color: var(--bg);
+            font-weight: 600
+        }
+
+        .gate {
+            text-align: center;
+            padding: 40px 0
+        }
+
+        .gate a {
+            color: var(--gold)
+        }
+
+        @media (max-width:520px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px
+            }
+
+            .card {
+                padding-inline: 8px
+            }
+
+            dl div {
+                flex-direction: column;
+                gap: 0;
+                text-align: center
+            }
+
+            .ticker strong {
+                padding-inline: 10px
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .track {
+                animation: none
+            }
+
+            .view {
+                overflow-x: auto
+            }
+
+            .track ul+ul,
+            .pause {
+                display: none
+            }
+
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticker" id="ticker">
+        <strong>آخر الأخبار</strong>
+        <div class="view">
+            <div class="track" id="track"></div>
+        </div>
+        <button class="pause" id="pause" aria-label="إيقاف أو تشغيل شريط الأخبار">❚❚</button>
+    </div>
+    <div class="wrap">
+        <nav><a class="brand" href="index.html">رفيق</a><a class="back" href="index.html">العودة للرئيسية</a></nav>
+        <main>
+            <h1>رفقاء</h1>
+            <div class="gate" id="gate" hidden>
+                <p>هذه الصفحة للأعضاء. أنشئ حسابك ووافق على الميثاق أولًا.</p><a href="index.html">إلى التسجيل</a>
+            </div>
+            <div id="content" hidden>
+                <p class="lead">المتاحون للرفقة الآن. اضغط على البطاقة لعرض بيانات التواصل.</p>
+                <div class="filters" id="filters"></div>
+                <div class="grid" id="grid"></div>
+                <p class="empty" id="empty" hidden>لا يوجد رفقاء متاحون في هذا الوقت. جرّب وقتًا آخر.</p>
+            </div>
+        </main>
+    </div>
+    <dialog id="box" aria-labelledby="dname">
+        <div class="avatar" id="davatar"></div>
+        <h2 id="dname"></h2>
+        <bdi class="phone" dir="ltr" id="dphone"></bdi>
+        <dl id="dinfo"></dl>
+        <div class="actions"><a id="dwa" target="_blank" rel="noopener">واتساب</a><button id="dcopy">نسخ
+                الرقم</button><button id="dclose">إغلاق</button></div>
+    </dialog>
+    <script>
+        // ===== عدّل البيانات من هنا (كلها تجريبية) =====
+        const NEWS = [
+            'مثال: فتح باب الانضمام للدفعة التأسيسية',
+            'مثال: لقاء تعريفي بميثاق الرفقة يوم الجمعة',
+            'مثال: بدء تأهيل رفقاء جدد الشهر القادم'
+        ];
+        // gender: male أو female ، available: false لإخفاء الرفيق ، photo: رابط صورة (اختياري)
+        const PEOPLE = [
+            ['أحمد سالم', 'male', 'بعد الفجر'], ['عمر خالد', 'male', 'بعد العشاء'], ['يوسف علي', 'male', 'بعد الفجر'],
+            ['محمود حسن', 'male', 'بعد العشاء'], ['إبراهيم سعيد', 'male', 'بعد العشاء'], ['مصطفى نبيل', 'male', 'بعد الفجر'],
+            ['مريم أحمد', 'female', 'بعد الفجر'], ['فاطمة محمود', 'female', 'بعد العشاء'], ['خديجة عمر', 'female', 'بعد الفجر'],
+            ['آية سمير', 'female', 'بعد العشاء'], ['سارة حسين', 'female', 'بعد العشاء'], ['هدى كمال', 'female', 'بعد الفجر']
+        ].map(([name, gender, time], i) => ({ name, gender, time, phone: '2010000000' + String(i + 1).padStart(2, '0'), available: true, photo: '' }));
+        // ===============================================
+        const $ = id => document.getElementById(id);
+        const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+        [0, 1].forEach(copy => {
+            const ul = el('ul'); if (copy) ul.setAttribute('aria-hidden', 'true');
+            [...NEWS, ...NEWS].forEach(n => ul.append(el('li', '', n))); $('track').append(ul);
+        });
+        $('pause').onclick = () => { const p = $('ticker').classList.toggle('paused'); $('pause').textContent = p ? '▶' : '❚❚'; };
+
+        let user = null;
+        try { const m = JSON.parse(localStorage.getItem('rafiq.v1')); user = m && m.users[m.current]; } catch (e) { }
+
+        function avatar(node, p) {
+            node.textContent = p.name[0];
+            if (p.photo) { const i = new Image(); i.src = p.photo; i.alt = ''; node.replaceChildren(i); }
+        }
+        function open(p) {
+            avatar($('davatar'), p); $('dname').textContent = p.name; $('dphone').textContent = '+' + p.phone;
+            $('dinfo').innerHTML = ''; const row = el('div'); row.append(el('dt', '', 'وقت المراجعة'), el('dd', '', p.time)); $('dinfo').append(row);
+            $('dwa').href = 'https://wa.me/' + p.phone + '?text=' + encodeURIComponent('السلام عليكم، وجدت اسمك في صفحة رفقاء.');
+            $('dcopy').textContent = 'نسخ الرقم';
+            $('dcopy').onclick = () => {
+                const sel = () => getSelection().selectAllChildren($('dphone'));
+                try { navigator.clipboard.writeText('+' + p.phone).then(() => $('dcopy').textContent = 'تم النسخ', sel); } catch (e) { sel(); }
+            };
+            $('box').showModal();
+        }
+        $('dclose').onclick = () => $('box').close();
+        $('box').onclick = e => {
+            if (e.target === $('box')) {
+                const r = $('box').getBoundingClientRect();
+                if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('box').close();
+            }
+        };
+
+        function render(time) {
+            const list = PEOPLE.filter(p => p.available && p.gender === user.gender && (time === 'الكل' || p.time === time));
+            $('grid').replaceChildren(...list.map(p => {
+                const c = el('button', 'card'); c.type = 'button';
+                const a = el('span', 'avatar'); avatar(a, p);
+                const d = el('dl'), row = el('div'); row.append(el('dt', '', 'المراجعة'), el('dd', '', p.time)); d.append(row);
+                c.append(a, el('span', 'name', p.name), el('span', 'badge', 'متاح'), d);
+                c.onclick = () => open(p); return c;
+            }));
+            $('empty').hidden = list.length > 0;
+            [...$('filters').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === time));
+        }
+        if (user && user.accepted) {
+            $('content').hidden = false;
+            ['الكل', 'بعد الفجر', 'بعد العشاء'].forEach(t => { const b = el('button', '', t); b.onclick = () => render(t); $('filters').append(b); });
+            render('الكل');
+        } else $('gate').hidden = false;
+    </script>
+</body>
+
+</html>
